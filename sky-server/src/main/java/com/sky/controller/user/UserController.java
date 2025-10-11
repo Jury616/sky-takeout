@@ -37,7 +37,7 @@ public class UserController {
     @RequestMapping("/login")
     @ApiOperation("用户登录")
     public Result<UserLoginVO>login(@RequestBody UserLoginDTO userLoginDTO){
-        log.info("用户微信登录：{}",userLoginDTO);
+        log.info("用户微信登录：{}",userLoginDTO.getCode());
         User user=userService.wxlogin(userLoginDTO);
 
         // 为登录成功的用户生成jwt令牌
