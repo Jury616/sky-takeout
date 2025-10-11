@@ -48,4 +48,15 @@
         </set>
         where id = #{id}
     </update>
+
+    <select id="list" resultType="com.sky.entity.Dish">
+    select * from dish where status = 1
+    <if test="categoryId != null">
+        and category_id = #{categoryId}
+    </if>
+    <if test="name != null and name != ''">
+        and name like '%${name}%'
+    </if>
+    </select>
+
 </mapper>

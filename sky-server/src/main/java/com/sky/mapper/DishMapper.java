@@ -13,6 +13,8 @@ import org.apache.ibatis.annotations.Options;
 import org.apache.ibatis.annotations.Select;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.util.List;
+
 @Mapper
 public interface DishMapper {
 
@@ -56,4 +58,10 @@ public interface DishMapper {
     @AutoFill(value = OperationType.UPDATE)
     void update(Dish dish);
 
+    List<Dish> list(Dish dish);
+
+    @Select("SELECT d.* FROM dish d " +
+            "JOIN setmeal_dish sd ON d.id = sd.dish_id " +
+            "WHERE sd.setmeal_id = #{id}")
+    List<Dish> getBySetmealId(Long id);
 }

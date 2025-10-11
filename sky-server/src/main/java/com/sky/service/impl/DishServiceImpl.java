@@ -21,7 +21,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -125,4 +127,48 @@ public class DishServiceImpl implements DishService {
         dishMapper.update(dish);
     }
 
+
+    /**
+     * 条件查询菜品和口味
+     * @param dish
+     * @return
+     */
+    public List<DishVO> listWithFlavor(Dish dish) {
+        List<Dish> dishList = dishMapper.list(dish);
+
+        List<DishVO> dishVOList = new ArrayList<>();
+
+        for (Dish d : dishList) {
+            DishVO dishVO = new DishVO();
+            BeanUtils.copyProperties(d,dishVO);
+
+            //根据菜品id查询对应的口味
+            List<DishFlavor> flavors = dishFlavorMapper.getByDishId(d.getId());
+
+            dishVO.setFlavors(flavors);
+            dishVOList.add(dishVO);
+        }
+
+        return dishVOList;
+    }
+
+    @Override
+    public List<DishVO> list(Long categoryId) {
+        // 1. 构造查询条件对象
+        Dish dish = new Dish();
+        dish.setCategoryId(categoryId);
+        dish.setStatus(1); // 只查起售菜品
+
+        // 2. 调用 Mapper 查询
+        List<Dish> dishes = dishMapper.list(dish);
+
+        // 3. 封装返回结果（可选：口味信息等）
+        List<DishVO> dishVOList = dishes.stream().map(d -> {
+            DishVO vo = new DishVO();
+            BeanUtils.copyProperties(d, vo);
+            return vo;
+        }).collect(Collectors.toList());
+
+        return dishVOList;
+    }
 }
