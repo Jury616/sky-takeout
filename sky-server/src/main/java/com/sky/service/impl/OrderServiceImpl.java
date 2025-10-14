@@ -43,7 +43,7 @@ import java.util.stream.Collectors;
 @Slf4j
 public class OrderServiceImpl implements OrderService {
     @Autowired
-    private OrderMappper oorderMappper;
+    private OrderMapper oorderMapper;
     @Autowired
     private OrderDetailedMapper orderDetailedMapper;
 
@@ -53,7 +53,7 @@ public class OrderServiceImpl implements OrderService {
     private ShoppingCartMapper shoppingCartMapper;
 
     @Autowired
-    private OrderMappper orderMapper;
+    private OrderMapper orderMapper;
 
     @Autowired
     private UserMapper userMapper;
@@ -106,7 +106,7 @@ public class OrderServiceImpl implements OrderService {
         orders.setUserId(userId);
         orders.setConsignee(addressBook.getConsignee());
 
-        oorderMappper.insert(orders);
+        oorderMapper.insert(orders);
 
         // 向订单明细表插入n条数据
         List<OrderDetail> orderDetailList =new ArrayList<>();
